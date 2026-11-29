@@ -4,7 +4,7 @@
 #pragma once
 
 #include <KAboutData>
-
+#include <memory>
 
 #include "rust/cxx.h"
 
@@ -13,6 +13,12 @@ namespace kf6 {
 
 auto from(QString componentName, QString displayName, QString version,
           QString shortDescription, int license) -> std::unique_ptr<KAboutData>;
+
+auto fromAppStreamFile(const QString &appStreamFileName) -> std::unique_ptr<KAboutData>;
+
+auto fromAppStreamId(const QString &applicationId) -> std::unique_ptr<KAboutData>;
+
+auto fromAppStreamForApplication() -> std::unique_ptr<KAboutData>;
 
 void setApplicationData(const KAboutData &aboutData);
 

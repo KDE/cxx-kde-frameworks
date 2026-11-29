@@ -96,6 +96,15 @@ mod ffi {
             license: i32,
         ) -> UniquePtr<KAboutData>;
 
+        #[rust_name = "from_appstream_file"]
+        fn fromAppStreamFile(appStreamFileName: &QString) -> UniquePtr<KAboutData>;
+
+        #[rust_name = "from_appstream_id"]
+        fn fromAppStreamId(applicationId: &QString) -> UniquePtr<KAboutData>;
+
+        #[rust_name = "from_appstream_for_application"]
+        fn fromAppStreamForApplication() -> UniquePtr<KAboutData>;
+
         #[rust_name = "set_application_data"]
         fn setApplicationData(about_data: &KAboutData);
     }
@@ -169,6 +178,27 @@ impl KAboutData {
     /// [C++ API documentation](https://api.kde.org/kaboutdata.html#setApplicationData)
     pub fn set_application_data(about_data: &KAboutData) {
         ffi::set_application_data(about_data);
+    }
+
+    /// Create about data from an AppStream file.
+    ///
+    /// [C++ API documentation](https://api.kde.org/kaboutdata.html#fromAppStreamFile)
+    pub fn from_appstream_file(appstream_file_name: &QString) -> UniquePtr<KAboutData> {
+        ffi::from_appstream_file(appstream_file_name)
+    }
+
+    /// Create about data from an AppStream file.
+    ///
+    /// [C++ API documentation](https://api.kde.org/kaboutdata.html#fromAppStreamId)
+    pub fn from_appstream_id(application_id: &QString) -> UniquePtr<KAboutData> {
+        ffi::from_appstream_id(application_id)
+    }
+
+    /// Create about data from the AppStream file of the current application.
+    ///
+    /// [C++ API documentation](https://api.kde.org/kaboutdata.html#fromAppStreamForApplication)
+    pub fn from_appstream_for_application() -> UniquePtr<KAboutData> {
+        ffi::from_appstream_for_application()
     }
 
     /// Configures the parser command line parser to provide an authors entry with information about the developers of the application and an entry specifying the license.

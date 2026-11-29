@@ -15,6 +15,21 @@ auto from(QString componentName, QString displayName, QString version,
       static_cast<KAboutLicense::LicenseKey>(license));
 }
 
+auto fromAppStreamFile(const QString &appStreamFileName) -> std::unique_ptr<KAboutData>
+{
+  return std::make_unique<KAboutData>(KAboutData::fromAppStreamFile(appStreamFileName));
+}
+
+auto fromAppStreamId(const QString &applicationId) -> std::unique_ptr<KAboutData>
+{
+  return std::make_unique<KAboutData>(KAboutData::fromAppStreamId(applicationId));
+}
+
+auto fromAppStreamForApplication() -> std::unique_ptr<KAboutData>
+{
+  return std::make_unique<KAboutData>(KAboutData::fromAppStreamForApplication());
+}
+
 void setApplicationData(const KAboutData &aboutData) {
   KAboutData::setApplicationData(aboutData);
 }
