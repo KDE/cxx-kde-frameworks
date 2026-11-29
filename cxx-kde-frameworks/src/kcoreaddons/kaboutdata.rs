@@ -89,10 +89,10 @@ mod ffi {
     #[namespace = "rust::kf6"]
     unsafe extern "C++" {
         fn from(
-            component_name: QString,
-            display_name: QString,
-            version: QString,
-            short_description: QString,
+            component_name: &QString,
+            display_name: &QString,
+            version: &QString,
+            short_description: &QString,
             license: i32,
         ) -> UniquePtr<KAboutData>;
 
@@ -158,10 +158,10 @@ pub use ffi::KAboutData;
 impl KAboutData {
     /// Create a new KAboutData
     pub fn from(
-        component_name: QString,
-        display_name: QString,
-        version: QString,
-        short_description: QString,
+        component_name: &QString,
+        display_name: &QString,
+        version: &QString,
+        short_description: &QString,
         license: License,
     ) -> UniquePtr<KAboutData> {
         ffi::from(
@@ -260,10 +260,10 @@ mod tests {
     #[test]
     fn test_add() {
         let mut about = KAboutData::from(
-            QString::from("myapp"),
-            QString::from("My App"),
-            QString::from("1.0"),
-            QString::from("An awesome app"),
+            &QString::from("myapp"),
+            &QString::from("My App"),
+            &QString::from("1.0"),
+            &QString::from("An awesome app"),
             License::GPL,
         );
 

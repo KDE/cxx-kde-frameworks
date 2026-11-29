@@ -7,8 +7,8 @@
 namespace rust {
 namespace kf6 {
 
-auto from(QString componentName, QString displayName, QString version,
-          QString shortDescription,
+auto from(const QString &componentName, const QString &displayName, const QString &version,
+          const QString &shortDescription,
           int license) -> std::unique_ptr<KAboutData> {
   return std::make_unique<KAboutData>(
       componentName, displayName, version, shortDescription,

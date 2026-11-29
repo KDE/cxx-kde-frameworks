@@ -20,10 +20,10 @@ async fn main() {
     QGuiApplication::set_desktop_file_name(&QString::from("org.kde.kontrast"));
 
     let mut about_data = KAboutData::from(
-        QString::from("konstrast"),
-        i18nc("@title", "Kontrast"),
-        QString::from("TEST"),
-        i18nc("@title", "A constrast checker application. Now oxidized!"),
+        &QString::from("konstrast"),
+        &i18nc("@title", "Kontrast"),
+        &QString::from("TEST"),
+        &i18nc("@title", "A constrast checker application. Now oxidized!"),
         License::GPL_V3,
     );
 

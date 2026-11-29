@@ -11,8 +11,8 @@
 namespace rust {
 namespace kf6 {
 
-auto from(QString componentName, QString displayName, QString version,
-          QString shortDescription, int license) -> std::unique_ptr<KAboutData>;
+auto from(const QString &componentName, const QString &displayName, const QString &version,
+          const QString &shortDescription, int license) -> std::unique_ptr<KAboutData>;
 
 auto fromAppStreamFile(const QString &appStreamFileName) -> std::unique_ptr<KAboutData>;
 
