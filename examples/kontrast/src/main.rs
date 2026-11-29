@@ -3,7 +3,7 @@
 
 use cxx_kde_frameworks::kcoreaddons::{KAboutData, KAboutPerson, License};
 use cxx_kde_frameworks::kcrash::KCrash;
-use cxx_kde_frameworks::ki18n::{self, i18nc, KLocalizedString};
+use cxx_kde_frameworks::ki18n::{self, KLocalizedString, i18nc};
 use cxx_qt::casting::Upcast;
 use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QUrl};
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2024 Darshan Phaldesai <dev.darshanphaldesai@gmail.com>
 // SPDX-License-Identifier: MPL-2.0
 
-use cxx::{type_id, ExternType};
+use cxx::{ExternType, type_id};
 use ffi::kaboutperson_init;
 use std::mem::MaybeUninit;
 
@@ -68,7 +68,11 @@ mod ffi {
         ///
         /// [C++ API documentation](https://api.kde.org/kaboutdata.html#setTranslator)
         #[rust_name = "set_translator"]
-        fn setTranslator(self: Pin<&mut KAboutData>, name: &QString, email_address: &QString) -> Pin<&mut KAboutData>;
+        fn setTranslator(
+            self: Pin<&mut KAboutData>,
+            name: &QString,
+            email_address: &QString,
+        ) -> Pin<&mut KAboutData>;
 
         #[doc(hidden)]
         #[rust_name = "setup_command_line_raw"]
@@ -225,10 +229,28 @@ mod tests {
 
     #[test]
     fn test_add() {
-        let mut about = KAboutData::from(QString::from("myapp"), QString::from("My App"), QString::from("1.0"), QString::from("An awesome app"), License::GPL);
+        let mut about = KAboutData::from(
+            QString::from("myapp"),
+            QString::from("My App"),
+            QString::from("1.0"),
+            QString::from("An awesome app"),
+            License::GPL,
+        );
 
-        about.pin_mut().add_author(&KAboutPerson::from(&QString::from("Me"), &QString::from("Author"), &QString::from("me@kde.org"), &QString::from("https://kde.org"), &QUrl::default()));
+        about.pin_mut().add_author(&KAboutPerson::from(
+            &QString::from("Me"),
+            &QString::from("Author"),
+            &QString::from("me@kde.org"),
+            &QString::from("https://kde.org"),
+            &QUrl::default(),
+        ));
 
-        about.pin_mut().add_credit(&KAboutPerson::from(&QString::from("Somebody"), &QString::from("Fixes"), &QString::from("someone@kde.org"), &QString::from("https://kde.org"), &QUrl::default()));
+        about.pin_mut().add_credit(&KAboutPerson::from(
+            &QString::from("Somebody"),
+            &QString::from("Fixes"),
+            &QString::from("someone@kde.org"),
+            &QString::from("https://kde.org"),
+            &QUrl::default(),
+        ));
     }
 }

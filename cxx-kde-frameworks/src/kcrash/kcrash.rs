@@ -18,7 +18,6 @@ mod ffi {
 pub struct KCrash {}
 
 impl KCrash {
-
     /// Initialize KCrash.
     ///
     /// [C++ API documentation](https://api.kde.org/kcrash.html#initialize)

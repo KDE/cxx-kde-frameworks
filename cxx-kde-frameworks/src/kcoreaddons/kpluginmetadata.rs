@@ -164,7 +164,7 @@ mod ffi {
     }
 }
 
-use cxx::{type_id, ExternType};
+use cxx::{ExternType, type_id};
 use std::mem::MaybeUninit;
 
 /// This class allows easily accessing some standardized values from the JSON metadata that can be embedded into Qt plugins.
@@ -202,7 +202,6 @@ mod tests {
 
     #[test]
     fn test() {
-
         let md = KPluginMetaData::default();
 
         assert_eq!(md.is_valid(), false);

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2024 Nicolas Fella <nicolas.fell@gmx.de>
 // SPDX-License-Identifier: MPL-2.0
 
-use cxx::{type_id, ExternType};
+use cxx::{ExternType, type_id};
 use cxx_qt_lib::QString;
 use std::mem::MaybeUninit;
 
@@ -165,7 +165,6 @@ impl Drop for KFormat {
 }
 
 impl KFormat {
-
     /// Given a number of milliseconds, converts that to a spell-out string containing the localized equivalent.
     ///
     /// [C++ API documentation](https://api.kde.org/kformat.html#formatSpelloutDuration)
