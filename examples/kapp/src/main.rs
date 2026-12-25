@@ -25,10 +25,10 @@ fn main() {
     }
 
     let mut about_data = KAboutData::from(
-        "kapp".into(),
-        "KApp".into(),
-        "1.0".into(),
-        "Sample Rust Application!".into(),
+        &"kapp".into(),
+        &"KApp".into(),
+        &"1.0".into(),
+        &"Sample Rust Application!".into(),
         License::GPL_V3,
     );
 
